@@ -3,28 +3,32 @@
 The Winding Surface Model v3 predicts a winding phase per 192³ tile, and `infer_volume` stitches the
 tiles into one phase field. Integer steps of that stitched phase are surfaces you can render and read.
 Before spending GPU time on a whole scroll, it helps to know where those surfaces actually follow the
-papyrus sheets. This repo gives two checks that need no labels, and one setting that fixes most of
-what they flag.
+papyrus sheets. This repo gives two checks that need no labels, and one setting that recovers much of what
+they flag.
 
 ![main figure](figures/figura_principal.png)
 
-**What we found** (WSM v3 step 29000, villa `4aedfb2`, 1024³ crops at 8.6 to 9.6 µm, 8 scrolls):
+**What I found** (WSM v3 step 29000, villa `4aedfb2`, 1024³ crops at 8.6 to 9.6 µm, 8 scrolls):
 
+- **Most crops are fine.** 38 of my 56 crops align at 0.85 or better, 30 of them above 0.9.
 - **Free alarm.** `infer_volume` already counts, in `phase_sync.json`, the tile links it drops because
-  neighbouring tiles disagree on the phase sign ("frustrated" links). The share of those links tracks
-  how well the phase surfaces follow the sheets: ρ = −0.89 on 32 crops where we found it, then
-  **ρ = −0.74 on 16 new crops (pre-registered)**, and −0.81 against a model-free CT measure.
-  Every crop with ≥ 5% frustrated links had poor sheet-following (5 of 5, sealed rule).
-- **Fix.** Rerunning the same crops with `--overlap 76` instead of the default 38 raised the
-  alignment of all 4 flagged crops (0.61→0.89, 0.70→0.90, 0.72→0.81, 0.63→0.74) and left 2 good
-  crops unchanged (+0.01). Pre-registered; `infer_volume` is deterministic, so this is not run noise.
-- **It varies inside a scroll more than between scrolls.** The useful output is a local map, not a
-  score per scroll.
-- **The motivating case.** Our whole-scroll PHerc0490B run on rented GPUs (about US$30, 300 cm² read,
-  fragmented sheets, no letters) had 17% frustrated links. One crop would have flagged it first.
+  their measured sign disagrees with the global sign assignment ("frustrated" links). Where that share
+  is high, the phase surfaces stop following the sheets: **ρ = −0.74 on 16 new pre-registered crops**
+  (−0.81 against a model-free CT measure). In those 16, every crop with ≥ 5% frustrated links
+  aligned poorly (alignment < 0.85, 5 of 5), but the alarm caught only 5 of the 7 poor ones.
+- **What helped.** Rerunning the 4 flagged crops with `--overlap 76` instead of the default 38 raised
+  the alignment of all of them: two back to about 0.9 (0.61→0.89, 0.70→0.90), the two PHerc0490B
+  crops only partly (0.72→0.81, 0.63→0.74). Two good crops moved by +0.01. `infer_volume` is
+  deterministic, so this is not run noise. It costs about 2.3× the tiles.
+- **Drops are local.** Scroll rank is not stable across heights (Kendall W = 0.53, below my 0.60 bar),
+  though PHerc0490B sits below the overall median at every height. The useful output is a per-crop
+  number and a map.
+- **The motivating case.** My whole-scroll PHerc0490B run on rented GPUs (a hard scroll) came out
+  fragmented, with 17% frustrated links. All 7 of my PHerc0490B crops are flagged (6.6% to 21.6%),
+  so any single crop would have warned me first.
 
-It is an alarm, not a certificate: a high share means trouble, a low share does not guarantee
-quality (two crops below 3% still aligned poorly). That is why the tool also runs the alignment check.
+The alarm only works one way: a high share means trouble, a low share does not guarantee quality.
+That is why the tool also runs the alignment check.
 
 ## Run it
 
@@ -42,15 +46,16 @@ phasecheck /path/to/infer_volume_out --ct https://.../volume.zarr --ct-level 3
 ```
 
 Run `infer_volume` on one crop of the region you care about first. If it is flagged, try
-`--overlap 76` there before committing to the whole scroll.
+`--overlap 76` there before committing to the whole scroll. After a rerun with 76, go by the
+alignment number, not the flag: the 5% threshold was set at the default overlap.
 
 <details><summary><b>The two measures</b></summary>
 
-**Frustrated links.** Stage 2 of `infer_volume` aligns every pair of overlapping tiles. When the two
-tiles disagree on the sign of the phase, the link is dropped and counted in
-`offset_stats.frustrated_omitted`. We report `frustrated_omitted / edges`.
+**Frustrated links.** Stage 2 of `infer_volume` aligns every pair of overlapping tiles. When the sign measured
+between two tiles disagrees with the global sign assignment, the link is dropped and counted in
+`offset_stats.frustrated_omitted`. I report `frustrated_omitted / edges`.
 
-**Alignment.** For every integer level of the phase in the crop we extract the surface with marching
+**Alignment.** For every integer level of the phase in the crop I extract the surface with marching
 cubes and compare each face normal with the sheet normal: the principal direction of the model's own
 Q tensor, and, independently, of the CT structure tensor (Gaussian gradient σ = 1, integration
 ρ = 3, no learning). The number is the share of surface area with |cos| > 0.9. Faces within 24 voxels
@@ -78,14 +83,16 @@ H1 ρ(frustrated, Q alignment) = −0.741 (≤ −0.60 required), H2 ρ(frustrat
 without 0490B −0.714; on-sheet faces only −0.679; a trivial rival (share of sheet voxels) only −0.341;
 counting all tile pairs −0.762; ≥ 5% rule 5/5 (4/4 without the one crop seen before sealing).
 
-**Overlap 76 (pre-registered).** 4 crops with the most frustrated links and 2 controls.
+**Overlap 76 (pre-registered).** 4 crops with the most frustrated links and 2 controls. The last
+column counts frustrated links over all tile pairs: the share falls, but the count goes up, because
+with overlap 76 there are 2.3× as many pairs.
 
-| crop | alignment, overlap 38 | overlap 76 | frustrated links |
+| crop | alignment, overlap 38 | overlap 76 | frustrated links / pairs |
 |---|---|---|---|
-| PHerc0814 z70 | 0.607 | 0.885 | 16% → 8.6% of pairs |
-| PHerc0800 z70 | 0.699 | 0.900 | 11.6% → 5.8% |
-| PHerc0490B z30 | 0.724 | 0.812 | 12.8% → 9.5% |
-| PHerc0490B z15 | 0.631 | 0.743 | 11.2% → 7.3% |
+| PHerc0814 z70 | 0.607 | 0.885 | 521/3258 → 643/7448 |
+| PHerc0800 z70 | 0.699 | 0.900 | 377/3258 → 433/7448 |
+| PHerc0490B z30 | 0.724 | 0.812 | 417/3258 → 704/7448 |
+| PHerc0490B z15 | 0.631 | 0.743 | 335/3002 → 511/6976 |
 | PHerc1447 z15 (control) | 0.966 | 0.979 | ~0 |
 | PHerc0139 z30 (control) | 0.972 | 0.981 | ~0 |
 
@@ -93,10 +100,12 @@ counting all tile pairs −0.762; ≥ 5% rule 5/5 (4/4 without the one crop seen
 
 Same slice of PHerc0814 z70 (phasecheck map: green follows the sheet, red cuts across layers). With the
 default overlap the red runs along straight lines that look like tile borders; with `--overlap 76` they
-are gone. This is a visual reading of one slice, not a measurement.
+are gone. This is a visual reading of one slice, not a measurement. The 20.6% in the panel title is
+the headline measure (links used); the table above counts all pairs.
 
-Cost: about twice the tiles. On 0490B the recovery is partial. The 5% threshold was set at the
-default `--overlap 38`; with more overlap there are more links per crop and we did not recalibrate it. The `--sheet-graph-phase` arm could
+Cost: about 2.3× the tiles. On 0490B the recovery is partial. The 5% threshold was set at the
+default `--overlap 38` and I did not recalibrate it; 0814 z70 at overlap 76 is still flagged (9.6%)
+while aligning at 0.885. The `--sheet-graph-phase` arm could
 not be tested: in this villa version it stops at `infer_volume.py` line 2448
 (`q_path` is a `str`, `.exists()` fails).
 
@@ -108,27 +117,26 @@ Run on a crop without `--umbilicus-json`, `infer_volume` estimates an umbilicus 
 it falls in or near the crop, stitches the phase with a radial half-plane cut from it
 (y = y_umb, x > x_umb). Around a scroll centre a phase that is constant along a sheet must step
 somewhere, so the cut is by design. Marching cubes then stacks surfaces along that plane, which score
-low. This affected 20 of our 32 primary crops; the checks above exclude those faces, and P1 to P4
+low. This affected 20 of the 32 primary crops; the checks above exclude those faces, and P1 to P4
 keep their verdicts either way. Whether the step at the cut is the expected one winding is a separate
-question we did not settle.
+question I did not settle.
 
 </details>
 
 <details><summary><b>Against hand-traced fibres (preliminary)</b></summary>
 
-Using the hand-traced fibres hosted on dl.ash2txt.org (fibers_db, PHerc0332, 1451, Paris4; 0139 was
-excluded by a pre-registered sanity check), we measured how much of each fibre the phase keeps within
-¼ winding (LEN, as in Abd Elilah's fibre-fit). Pre-registered: piece-level ρ(Q alignment, LEN) = 0.30,
-ρ(CT alignment, LEN) = 0.30, crop-level 0.58 (12 crops) passed; the low/high contrast failed. Most of
-these crops sit near a scroll centre and contain the branch cut, and the phase is only claimed reliable
-over spans of about 6 windings, so treat this as supportive, not as a validation.
+Using the hand-traced fibres on dl.ash2txt.org (fibers_db; PHerc0332, 1451, Paris4), I measured how
+much of each fibre the phase keeps within ¼ winding (LEN, as in Abd Elilah's fibre-fit). Pre-registered
+correlations with alignment were weak to moderate (0.30 per piece, 0.58 per crop, 12 crops); the
+low/high contrast failed. Most of these crops contain the branch cut and span far more windings than
+the about 6 Sean gives as the model's range, so this is supportive at most.
 
 </details>
 
 <details><summary><b>What this does not show</b></summary>
 
 - Crops are 1024³ near the scroll centre, chosen by a fixed rule; no whole-scroll validation.
-- `--overlap 76` was tested on 6 crops; we did not rerun a whole scroll with it.
+- `--overlap 76` was tested on 6 crops; I did not rerun a whole scroll with it.
 - Alignment with sheet orientation is not ink: a surface can follow a sheet and still be the wrong
   winding. An ink test on PHerc0139 was inconclusive at 9.4 µm (no letters with the manual mesh either).
 - All of this is about the stitched phase of `infer_volume`, not the per-tile model output.
