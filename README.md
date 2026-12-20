@@ -30,10 +30,15 @@ quality (two crops below 3% still aligned poorly). That is why the tool also run
 
 ```bash
 pip install git+https://github.com/pscamillo/wsm-phase-check
-# free alarm, reads only phase_sync.json (seconds, no GPU)
+
+# free alarm: reads only phase_sync.json (seconds, no GPU)
 phasecheck /path/to/infer_volume_out --sync-only
-# alignment check + map.png (CPU, a few minutes per 1024³ crop); --ct adds the model-free CT check
-phasecheck /path/to/infer_volume_out --ct https://.../volume.zarr --ct-level 3 --out check_out
+
+# alignment check + map.png (CPU, minutes per 1024³ crop)
+phasecheck /path/to/infer_volume_out --out check_out
+
+# add the model-free CT check (level = volume scale + 1)
+phasecheck /path/to/infer_volume_out --ct https://.../volume.zarr --ct-level 3
 ```
 
 Run `infer_volume` on one crop of the region you care about first. If it is flagged, try
@@ -137,16 +142,17 @@ sealed originals; sha256 in `docs/SELO.txt`); `results/` the CSVs, analysis outp
 `offset_stats` for every crop. Scripts read data from `/mnt/dados/wsm/...` on my machine; change the
 paths at the top of each file.
 
-| question | pre-registration | runner | analysis | output |
-|---|---|---|---|---|
-| bench v2, 40 crops | `PREREG_WSM_BENCH_V2.md` | `bench_v2.py`, `mc_teste2.py` | `analisa_v2.py` | `resultados_v2.csv`, `analise_v2.txt` |
-| branch-cut faces excluded | (exploratory) | `mc_teste3.py`, `roda_corte_qct.sh` | `analisa_v2.py` | `resultados_v2_semcorte.csv`, `corte_qct.log` |
-| frustrated links, 16 new crops | `PREREG_WSM_FRUSTRADAS.md` | `bench_v3.py` | `analisa_v3.py` | `resultados_v3.csv`, `analise_v3.txt` |
-| overlap 76 | `PREREG_WSM_REMEDIO.md` | `remedio.py` | `analisa_remedio.py` | `resultados_remedio.csv`, `analise_remedio.txt` |
-| added checks, noise floor | `ERRATA_1_FRUSTRADAS_REMEDIO.md` | `remedio_piso.py` | `analisa_errata.py` | `analise_errata.txt` |
-| hand-traced fibres | `PREREG_WSM_FIBRAS.md` (+ 2 errata dated in `SELO.txt`) | `fibras.py` | `analisa_fibras.py` | `fibras_*.csv`, `analise_fibras.txt` |
-| main figure | | `figura.py` | | `figures/` | WSM runs: `infer_volume --volume-scale S --bbox ... --no-tifxyz
---phase-dtype float16`, checkpoint `scrollprize/winding_surface_model_v3` step 29000.
+| question | pre-registration | scripts | output in `results/` |
+|---|---|---|---|
+| bench v2, 40 crops | `PREREG_WSM_BENCH_V2.md` | `bench_v2.py`, `mc_teste2.py`, `analisa_v2.py` | `analise_v2.txt` |
+| branch-cut faces excluded | exploratory | `mc_teste3.py`, `roda_corte_qct.sh` | `corte_qct.log` |
+| frustrated links, 16 new crops | `PREREG_WSM_FRUSTRADAS.md` | `bench_v3.py`, `analisa_v3.py` | `analise_v3.txt` |
+| overlap 76 | `PREREG_WSM_REMEDIO.md` | `remedio.py`, `analisa_remedio.py` | `analise_remedio.txt` |
+| added checks, noise floor | `ERRATA_1_FRUSTRADAS_REMEDIO.md` | `remedio_piso.py`, `analisa_errata.py` | `analise_errata.txt` |
+| hand-traced fibres | `PREREG_WSM_FIBRAS.md` + 2 errata in `SELO.txt` | `fibras.py`, `analisa_fibras.py` | `analise_fibras.txt` |
+
+WSM runs: `infer_volume --volume-scale S --bbox ... --no-tifxyz --phase-dtype float16`, checkpoint
+`scrollprize/winding_surface_model_v3` step 29000. The main figure is made by `figura.py`.
 
 </details>
 
