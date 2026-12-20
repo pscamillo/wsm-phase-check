@@ -158,11 +158,12 @@ WSM runs: `infer_volume --volume-scale S --bbox ... --no-tifxyz --phase-dtype fl
 
 ## Credits
 
-- **sean**: Winding Surface Model v3 and `infer_volume`, including the stage-2 statistics this relies on.
+- **Sean**: Winding Surface Model v3 and `infer_volume`, including the stage-2 statistics this relies on.
 - **KLAVIS**: the input normalisation fix in `infer_volume`.
 - **Leonel Matías Wainer**: the idea of extracting surfaces from the phase with marching cubes.
 - **Abd Elilah** and the fibre annotators: the hand-traced fibre store and the LEN measure.
-- Claude (Anthropic) was used as a tool for analysis code, drafting and review. All runs were done on
-  my machine and every number here comes from those runs.
+- Claude (Anthropic) was used as a tool for analysis code, drafting and review. I ran everything
+  myself: all crops on my own machine, and the one whole-scroll PHerc0490B run on rented GPUs. Every
+  number here comes from those runs.
 
 Paulo Sergio Camillo · MIT licence
