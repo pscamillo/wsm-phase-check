@@ -1,0 +1,122 @@
+nohup: ignorando entrada
+== PHerc0139_z70 09:29
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0139_z70//fields
+== PHerc0139_z85 09:31
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0139_z85//fields
+== PHerc0172_z15 09:32
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0172_z15//fields
+== PHerc0490B_z15 09:33
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0490B_z15//field
+== PHerc0490B_z30 09:34
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0490B_z30//field
+== PHerc0490B_z70 09:36
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0490B_z70//field
+== PHerc0490B_z85 09:37
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0490B_z85//field
+== PHerc0800_z15 09:38
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0800_z15//fields
+== PHerc0800_z70 09:40
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0800_z70//fields
+== PHerc0814_z15 09:41
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0814_z15//fields
+== PHerc0814_z30 09:42
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0814_z30//fields
+== PHerc0814_z70 09:44
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0814_z70//fields
+== PHerc0814_z85 09:45
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc0814_z85//fields
+== PHerc1447_z30 09:47
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc1447_z30//fields
+== PHerc1447_z70 09:49
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc1447_z70//fields
+== PHerc1667_z15 09:50
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc1667_z15//fields
+== PHerc1667_z70 09:51
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc1667_z70//fields
+== PHerc1667_z85 09:52
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHerc1667_z85//fields
+== PHercParis4_z30 09:53
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHercParis4_z30//fiel
+== PHercParis4_z70 09:55
+RESUMO {"zarr": "/mnt/dados/wsm/bench2/PHercParis4_z70//fiel
+PHerc0172_z15     Q 0.814 -> 0.859 | CT 0.830 -> 0.881  (CT recalc. todas faces 0.830)
+PHerc0490B_z15    Q 0.623 -> 0.631 | CT 0.739 -> 0.749  (CT recalc. todas faces 0.739)
+PHerc0800_z15     Q 0.873 -> 0.916 | CT 0.827 -> 0.868  (CT recalc. todas faces 0.827)
+PHerc0814_z15     Q 0.761 -> 0.815 | CT 0.743 -> 0.797  (CT recalc. todas faces 0.743)
+PHerc1667_z15     Q 0.804 -> 0.875 | CT 0.810 -> 0.882  (CT recalc. todas faces 0.810)
+PHerc0490B_z30    Q 0.677 -> 0.724 | CT 0.617 -> 0.658  (CT recalc. todas faces 0.617)
+PHerc0814_z30     Q 0.779 -> 0.914 | CT 0.770 -> 0.902  (CT recalc. todas faces 0.770)
+PHerc1447_z30     Q 0.938 -> 0.961 | CT 0.875 -> 0.897  (CT recalc. todas faces 0.875)
+PHercParis4_z30   Q 0.873 -> 0.906 | CT 0.765 -> 0.793  (CT recalc. todas faces 0.765)
+PHerc0139_z70     Q 0.950 -> 0.964 | CT 0.943 -> 0.959  (CT recalc. todas faces 0.943)
+PHerc0490B_z70    Q 0.796 -> 0.834 | CT 0.683 -> 0.716  (CT recalc. todas faces 0.683)
+PHerc0800_z70     Q 0.672 -> 0.699 | CT 0.621 -> 0.646  (CT recalc. todas faces 0.621)
+PHerc0814_z70     Q 0.610 -> 0.607 | CT 0.586 -> 0.584  (CT recalc. todas faces 0.586)
+PHerc1447_z70     Q 0.727 -> 0.807 | CT 0.709 -> 0.786  (CT recalc. todas faces 0.709)
+PHerc1667_z70     Q 0.855 -> 0.893 | CT 0.889 -> 0.929  (CT recalc. todas faces 0.889)
+PHercParis4_z70   Q 0.894 -> 0.942 | CT 0.888 -> 0.939  (CT recalc. todas faces 0.888)
+PHerc0139_z85     Q 0.907 -> 0.945 | CT 0.908 -> 0.946  (CT recalc. todas faces 0.908)
+PHerc0490B_z85    Q 0.778 -> 0.793 | CT 0.722 -> 0.736  (CT recalc. todas faces 0.722)
+PHerc0814_z85     Q 0.861 -> 0.887 | CT 0.834 -> 0.860  (CT recalc. todas faces 0.834)
+PHerc1667_z85     Q 0.835 -> 0.891 | CT 0.870 -> 0.927  (CT recalc. todas faces 0.870)
+
+20 cubos trocados -> resultados_v2_semcorte.csv
+
+===== ANALISE SELADA, RODADA SEM AS FACES DO CORTE (exploratorio) =====
+40 cubos, 8 rolos, fatias ['z15', 'z30', 'z50', 'z70', 'z85']
+
+===== PRIMARIO (cubos novos, cegos): fatias ['z15', 'z30', 'z70', 'z85'] =====
+
+rolo            z15    z30    z70    z85   mediana Q | CT | integ
+PHerc0139      0.96   0.97   0.96   0.94   0.960 | 0.958 | 0.966
+PHerc0172      0.86   0.92   0.92   0.94   0.919 | 0.928 | 0.917
+PHerc0490B     0.63   0.72   0.83   0.79   0.759 | 0.726 | 0.701
+PHerc0800      0.92   0.95   0.70   0.96   0.932 | 0.860 | 0.870
+PHerc0814      0.82   0.91   0.61   0.89   0.851 | 0.829 | 0.815
+PHerc1447      0.97   0.96   0.81   0.93   0.945 | 0.842 | 0.954
+PHerc1667      0.87   0.94   0.89   0.89   0.892 | 0.928 | 0.889
+PHercParis4    0.92   0.91   0.94   0.97   0.932 | 0.899 | 0.945
+
+P1  W de Kendall (Q, 8 rolos x 4 fatias) = 0.577   previsao >= 0,60 -> FALHA
+    (descritivo) W da integridade = 0.732
+P2  Spearman(Q, CT) em 32 cubos = 0.809 (p=2e-08)   previsao >= 0,50 -> PASSA
+P3  Spearman(Q, integridade) em 32 cubos = 0.789 (p=8.2e-08)   previsao >= 0,40 -> PASSA
+P4  490B: mediana 0.759 (menor de todas: True), abaixo da mediana geral (0.916) em 4/4 cubos   -> PASSA
+
+IC 90% (bootstrap dos cubos) da mediana de Q por rolo:
+  PHerc0139    0.960  [0.950, 0.968]  n=4
+  PHerc0172    0.919  [0.859, 0.931]  n=4
+  PHerc0490B   0.759  [0.631, 0.814]  n=4
+  PHerc0800    0.932  [0.699, 0.959]  n=4
+  PHerc0814    0.851  [0.607, 0.901]  n=4
+  PHerc1447    0.945  [0.868, 0.964]  n=4
+  PHerc1667    0.892  [0.883, 0.940]  n=4
+  PHercParis4  0.932  [0.914, 0.968]  n=4
+
+===== SECUNDARIO (com o cubo z50 do bench v1, ja visto): fatias ['z15', 'z30', 'z50', 'z70', 'z85'] =====
+
+rolo            z15    z30    z50    z70    z85   mediana Q | CT | integ
+PHerc0139      0.96   0.97   0.92   0.96   0.94   0.956 | 0.958 | 0.963
+PHerc0172      0.86   0.92   0.77   0.92   0.94   0.916 | 0.922 | 0.914
+PHerc0490B     0.63   0.72   0.65   0.83   0.79   0.724 | 0.716 | 0.675
+PHerc0800      0.92   0.95   0.98   0.70   0.96   0.948 | 0.868 | 0.874
+PHerc0814      0.82   0.91   0.87   0.61   0.89   0.870 | 0.797 | 0.833
+PHerc1447      0.97   0.96   0.96   0.81   0.93   0.961 | 0.897 | 0.945
+PHerc1667      0.87   0.94   0.71   0.89   0.89   0.891 | 0.927 | 0.858
+PHercParis4    0.92   0.91   0.92   0.94   0.97   0.922 | 0.916 | 0.915
+
+P1  W de Kendall (Q, 8 rolos x 5 fatias) = 0.554   previsao >= 0,60 -> FALHA
+    (descritivo) W da integridade = 0.512
+P2  Spearman(Q, CT) em 40 cubos = 0.818 (p=1.2e-10)   previsao >= 0,50 -> PASSA
+P3  Spearman(Q, integridade) em 40 cubos = 0.797 (p=7.5e-10)   previsao >= 0,40 -> PASSA
+P4  490B: mediana 0.724 (menor de todas: True), abaixo da mediana geral (0.916) em 5/5 cubos   -> PASSA
+
+IC 90% (bootstrap dos cubos) da mediana de Q por rolo:
+  PHerc0139    0.956  [0.917, 0.972]  n=5
+  PHerc0172    0.916  [0.771, 0.940]  n=5
+  PHerc0490B   0.724  [0.631, 0.834]  n=5
+  PHerc0800    0.948  [0.699, 0.982]  n=5
+  PHerc0814    0.870  [0.607, 0.914]  n=5
+  PHerc1447    0.961  [0.807, 0.966]  n=5
+  PHerc1667    0.891  [0.708, 0.940]  n=5
+  PHercParis4  0.922  [0.906, 0.968]  n=5

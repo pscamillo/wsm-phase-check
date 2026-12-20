@@ -1,0 +1,28 @@
+cubo             grupo braco  frustr%   Q_sc   CT_sc
+PHerc0814_z70    ruim base   20.59  0.607  0.584
+PHerc0814_z70    ruim ov76    9.61  0.885  0.848
+PHerc0800_z70    ruim base   13.92  0.699  0.646
+PHerc0800_z70    ruim ov76    6.44  0.900  0.826
+PHerc0490B_z30   ruim base   16.27  0.724  0.658
+PHerc0490B_z30   ruim ov76   11.27  0.812  0.736
+PHerc0490B_z15   ruim base   13.00  0.631  0.749
+PHerc0490B_z15   ruim ov76    8.08  0.743  0.721
+PHerc1447_z15    bom  base    0.03  0.966  0.948
+PHerc1447_z15    bom  ov76    0.00  0.979  0.961
+PHerc0139_z30    bom  base    0.34  0.972  0.973
+PHerc0139_z30    bom  ov76    0.34  0.981  0.981
+
+== braco ov76: ruins medidos 4, bons 2
+R1 Q sem corte sobe >= 0,03 em 4/4 ruins (previsao >= 3 de 4) -> PASSA
+R2 nenhum bom cai mais de 0,02: PASSA
+R3 frustradas caem em 4/4 ruins (previsao >= 3 de 4) -> PASSA
+   PHerc0814_z70    dQ +0.278  dCT +0.264
+   PHerc0800_z70    dQ +0.201  dCT +0.180
+   PHerc0490B_z30   dQ +0.088  dCT +0.078
+   PHerc0490B_z15   dQ +0.112  dCT -0.028
+   PHerc1447_z15    dQ +0.013  dCT +0.013
+   PHerc0139_z30    dQ +0.009  dCT +0.008
+
+== braco sgp: ruins medidos 0, bons 0
+R1 Q sem corte sobe >= 0,03 em 0/0 ruins (previsao >= 3 de 4) -> INCOMPLETO
+R2 nenhum bom cai mais de 0,02: INCOMPLETO

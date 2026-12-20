@@ -1,0 +1,57 @@
+40 cubos, 8 rolos, fatias ['z15', 'z30', 'z50', 'z70', 'z85']
+
+===== PRIMARIO (cubos novos, cegos): fatias ['z15', 'z30', 'z70', 'z85'] =====
+
+rolo            z15    z30    z70    z85   mediana Q | CT | integ
+PHerc0139      0.96   0.97   0.95   0.91   0.953 | 0.951 | 0.966
+PHerc0172      0.81   0.92   0.92   0.94   0.919 | 0.928 | 0.917
+PHerc0490B     0.62   0.68   0.80   0.78   0.728 | 0.703 | 0.701
+PHerc0800      0.87   0.95   0.67   0.96   0.910 | 0.840 | 0.870
+PHerc0814      0.76   0.78   0.61   0.86   0.770 | 0.757 | 0.815
+PHerc1447      0.97   0.94   0.73   0.93   0.934 | 0.829 | 0.954
+PHerc1667      0.80   0.94   0.85   0.84   0.845 | 0.879 | 0.889
+PHercParis4    0.92   0.87   0.89   0.97   0.908 | 0.874 | 0.945
+
+P1  W de Kendall (Q, 8 rolos x 4 fatias) = 0.533   previsao >= 0,60 -> FALHA
+    (descritivo) W da integridade = 0.732
+P2  Spearman(Q, CT) em 32 cubos = 0.887 (p=1.3e-11)   previsao >= 0,50 -> PASSA
+P3  Spearman(Q, integridade) em 32 cubos = 0.773 (p=2.2e-07)   previsao >= 0,40 -> PASSA
+P4  490B: mediana 0.728 (menor de todas: True), abaixo da mediana geral (0.884) em 4/4 cubos   -> PASSA
+
+IC 90% (bootstrap dos cubos) da mediana de Q por rolo:
+  PHerc0139    0.953  [0.927, 0.964]  n=4
+  PHerc0172    0.919  [0.814, 0.931]  n=4
+  PHerc0490B   0.728  [0.623, 0.787]  n=4
+  PHerc0800    0.910  [0.672, 0.959]  n=4
+  PHerc0814    0.770  [0.610, 0.861]  n=4
+  PHerc1447    0.934  [0.828, 0.952]  n=4
+  PHerc1667    0.845  [0.820, 0.940]  n=4
+  PHercParis4  0.908  [0.884, 0.968]  n=4
+
+===== SECUNDARIO (com o cubo z50 do bench v1, ja visto): fatias ['z15', 'z30', 'z50', 'z70', 'z85'] =====
+
+rolo            z15    z30    z50    z70    z85   mediana Q | CT | integ
+PHerc0139      0.96   0.97   0.92   0.95   0.91   0.950 | 0.943 | 0.963
+PHerc0172      0.81   0.92   0.77   0.92   0.94   0.916 | 0.922 | 0.914
+PHerc0490B     0.62   0.68   0.65   0.80   0.78   0.677 | 0.683 | 0.675
+PHerc0800      0.87   0.95   0.98   0.67   0.96   0.948 | 0.853 | 0.874
+PHerc0814      0.76   0.78   0.87   0.61   0.86   0.779 | 0.770 | 0.833
+PHerc1447      0.97   0.94   0.96   0.73   0.93   0.938 | 0.875 | 0.945
+PHerc1667      0.80   0.94   0.71   0.85   0.84   0.835 | 0.870 | 0.858
+PHercParis4    0.92   0.87   0.92   0.89   0.97   0.920 | 0.888 | 0.915
+
+P1  W de Kendall (Q, 8 rolos x 5 fatias) = 0.522   previsao >= 0,60 -> FALHA
+    (descritivo) W da integridade = 0.512
+P2  Spearman(Q, CT) em 40 cubos = 0.881 (p=6.2e-14)   previsao >= 0,50 -> PASSA
+P3  Spearman(Q, integridade) em 40 cubos = 0.799 (p=6.7e-10)   previsao >= 0,40 -> PASSA
+P4  490B: mediana 0.677 (menor de todas: True), abaixo da mediana geral (0.884) em 5/5 cubos   -> PASSA
+
+IC 90% (bootstrap dos cubos) da mediana de Q por rolo:
+  PHerc0139    0.950  [0.907, 0.972]  n=5
+  PHerc0172    0.916  [0.771, 0.940]  n=5
+  PHerc0490B   0.677  [0.623, 0.796]  n=5
+  PHerc0800    0.948  [0.672, 0.982]  n=5
+  PHerc0814    0.779  [0.610, 0.870]  n=5
+  PHerc1447    0.938  [0.727, 0.966]  n=5
+  PHerc1667    0.835  [0.708, 0.940]  n=5
+  PHercParis4  0.920  [0.873, 0.968]  n=5

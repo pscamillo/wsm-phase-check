@@ -1,0 +1,17 @@
+===== FRUSTRADAS: analises da errata =====
+primario n=16
+E1 sem 490B (n=14): Spearman(frustr, Q sem corte) = -0.714
+E2 contra Q so na folha: -0.679
+E3 preditor rival, fracao band>0,5: Spearman(band, Q sem corte) = -0.341 | frustradas: -0.741 | Spearman(frustr, band) = +0.379
+E4 regra: todo cubo com frustradas >= 5% tem Q sem corte < 0,85 -> PASSA (n>=5% = 5, Q: [0.779, 0.77, 0.652, 0.809, 0.748])
+E4b mesma regra sem PHerc0172_z40 (visto antes de selar) -> PASSA (n=4)
+E5 denominador total de pares: Spearman(frustr/total, Q sem corte) = -0.762
+
+===== REMEDIO: analises da errata =====
+E6 piso de ruido PHerc0814_z70: dQ base2-base = -0.0001, frustradas 0.20585 -> 0.20585
+E6 piso de ruido PHerc1447_z15: dQ base2-base = +0.0000, frustradas 0.00031 -> 0.00031
+E7 ov76: ganho medio ruins +0.170 - ganho medio bons +0.011 = +0.159
+E8 PHerc0814_z70: base 521/3258 pares | ov76 643/7448 pares
+E8 PHerc0800_z70: base 377/3258 pares | ov76 433/7448 pares
+E8 PHerc0490B_z30: base 417/3258 pares | ov76 704/7448 pares
+E8 PHerc0490B_z15: base 335/3002 pares | ov76 511/6976 pares

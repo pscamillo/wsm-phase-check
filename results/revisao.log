@@ -1,0 +1,182 @@
+nohup: ignorando entrada
+===== 1) offset_stats do estagio 2 (phase_sync.json) =====
+cubo                       umb  arestas  cortadas  frustradas  res_med  res_p95  travados
+bench/PHerc0139            sim     3158        77          23    0.000    0.723  343
+bench/PHerc0172            sim     2880       255         123    0.096    1.290  279
+bench/PHerc0490B           sim     2577       125         556    0.583    6.585  180
+bench/PHerc0800            nao     3258         0           0    0.113    1.000  343
+bench/PHerc0814            sim     3074       128          56    0.385    2.680  338
+bench/PHerc1447            nao     3242         0          16    0.033    1.000  335
+bench/PHerc1667            sim     2968       243          47    0.000    0.337  342
+bench/PHercParis4          nao     3220         0          38    0.428    2.026  325
+bench2/PHerc0139_z15       nao     3245         0          13    0.000    1.000  340
+bench2/PHerc0139_z30       nao     3247         0          11    0.000    0.605  340
+bench2/PHerc0139_z70       sim     3155        61          42    0.170    1.365  342
+bench2/PHerc0139_z85       sim     2970       242          46    0.008    1.000  343
+bench2/PHerc0172_z15       sim     3025        94         139    0.016    1.000  335
+bench2/PHerc0172_z30       nao     3213         0          45    0.031    0.614  342
+bench2/PHerc0172_z70       nao     3182         0          76    0.046    1.000  319
+bench2/PHerc0172_z85       nao     3234         0          24    0.000    1.075  310
+bench2/PHerc0490B_z15      sim     2578        89         335    0.725    3.564  159
+bench2/PHerc0490B_z30      sim     2563       278         417    0.485    3.410  135
+bench2/PHerc0490B_z70      sim     2846       223         189    0.340    1.687  159
+bench2/PHerc0490B_z85      sim     2670       197         181    0.437    2.019  186
+bench2/PHerc0800_z15       sim     3090       146          22    0.307    1.712  283
+bench2/PHerc0800_z30       nao     3240         0          18    0.282    1.269  337
+bench2/PHerc0800_z70       sim     2708       173         377    0.295    1.719  301
+bench2/PHerc0800_z85       nao     3253         0           5    0.000    1.000  333
+bench2/PHerc0814_z15       sim     2913       236         109    0.305    1.617  264
+bench2/PHerc0814_z30       sim     3011       222          25    0.257    1.285  314
+bench2/PHerc0814_z70       sim     2531       206         521    0.471    3.748  298
+bench2/PHerc0814_z85       sim     2985       188          85    0.308    1.629  286
+bench2/PHerc1447_z15       nao     3257         0           1    0.000    1.000  343
+bench2/PHerc1447_z30       sim     3036       198          24    0.067    1.000  343
+bench2/PHerc1447_z70       sim     2886       249         123    0.204    1.556  298
+bench2/PHerc1447_z85       nao     3250         0           8    0.330    2.000  320
+bench2/PHerc1667_z15       sim     2957       226          75    0.000    1.000  320
+bench2/PHerc1667_z30       nao     3244         0          14    0.000    0.000  343
+bench2/PHerc1667_z70       sim     3047       140          71    0.000    0.673  340
+bench2/PHerc1667_z85       sim     3086       115          57    0.000    1.000  336
+bench2/PHercParis4_z15     nao     3173         0          85    0.313    1.750  329
+bench2/PHercParis4_z30     sim     3022       169          67    0.386    2.253  327
+bench2/PHercParis4_z70     sim     3085       114          59    0.000    0.784  343
+bench2/PHercParis4_z85     nao     3250         0           8    0.000    0.645  343
+fibras/PHerc0139_c0        sim     3033       197          28    0.000    1.000  343
+fibras/PHerc0139_c1        sim     2999       180          79    0.000    1.000  334
+fibras/PHerc0139_c2        sim     3069       180           9    0.269    1.455  343
+fibras/PHerc0139_c3        nao     3013         0          50    0.263    1.646  335
+fibras/PHerc0332_c0        sim     3116       127          15    0.248    1.282  325
+fibras/PHerc0332_c1        sim     2973       266          19    0.000    0.429  343
+fibras/PHerc0332_c2        sim     2977       258          23    0.092    1.191  318
+fibras/PHerc0332_c3        sim     3116       133           9    0.053    1.000  342
+fibras/PHerc1451_c0        sim     2840       184         234    0.040    1.000  327
+fibras/PHerc1451_c1        sim     3052       167          39    0.055    1.000  331
+fibras/PHerc1451_c2        sim     3014       115         129    0.144    1.260  317
+fibras/PHerc1451_c3        nao     2685         0          33    0.312    1.735  288
+fibras/PHercParis4_c0      sim     3077       179           2    0.368    2.000  343
+fibras/PHercParis4_c1      nao     3258         0           0    0.350    2.000  343
+fibras/PHercParis4_c2      nao     3258         0           0    0.198    2.000  343
+fibras/PHercParis4_c3      nao     3255         0           3    0.346    2.000  343
+umb/PHerc1447_z70          sim     2803       332         123    0.146    1.511  298
+vast_490b/wsm_meta         sim   561633      6546       96940    0.685    6.030  37476
+
+===== 2) corte nos cubos z50 do bench v1 =====
+PHerc0139          umbilico (y,x)=(3327,3615) cubo y[2800,3824) x[2800,3824) arestas cortadas=77 | corte ATRAVESSA | corte: n=3343 med|dphi|=0.55 >1.5=0.441 | controle: n=6686 med|dphi|=0.44 >1.5=0.009
+PHerc0172          umbilico (y,x)=(3225,4374) cubo y[2840,3864) x[4040,5064) arestas cortadas=255 | corte ATRAVESSA | corte: n=10563 med|dphi|=0.21 >1.5=0.134 | controle: n=21126 med|dphi|=0.13 >1.5=0.000
+PHerc0490B         umbilico (y,x)=(4094,4124) cubo y[3656,4680) x[3656,4680) arestas cortadas=125 | corte ATRAVESSA | corte: n=8543 med|dphi|=0.66 >1.5=0.310 | controle: n=17086 med|dphi|=0.47 >1.5=0.043
+PHerc0800          sem umbilico -> sem corte | arestas cortadas=0
+PHerc0814          umbilico (y,x)=(2910,2979) cubo y[2376,3400) x[2376,3400) arestas cortadas=128 | corte ATRAVESSA | corte: n=6379 med|dphi|=1.68 >1.5=0.519 | controle: n=12758 med|dphi|=0.78 >1.5=0.022
+PHerc1447          sem umbilico -> sem corte | arestas cortadas=0
+PHerc1667          umbilico (y,x)=(1634,1761) cubo y[1392,2416) x[1392,2416) arestas cortadas=243 | corte ATRAVESSA | corte: n=9803 med|dphi|=7.76 >1.5=0.790 | controle: n=19606 med|dphi|=0.08 >1.5=0.001
+PHercParis4        sem umbilico -> sem corte | arestas cortadas=0
+
+===== 3) Q/CT sem as faces do corte: z50 (bench v1) e cubos das fibras =====
+== corte_z50/PHerc0139 10:22
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc0172 10:24
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc0490B 10:24
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc0800 10:26
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc0814 10:27
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc1447 10:29
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHerc1667 10:30
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_z50/PHercParis4 10:31
+RESUMO {"zarr": "/mnt/dados/wsm/bench/PH
+== corte_fib/PHerc0139_c0 10:33
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0139_c1 10:35
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0139_c2 10:36
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0139_c3 10:37
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0332_c0 10:39
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0332_c1 10:40
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0332_c2 10:41
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc0332_c3 10:42
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc1451_c0 10:44
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc1451_c1 10:45
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc1451_c2 10:46
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHerc1451_c3 10:47
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHercParis4_c0 10:48
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHercParis4_c1 10:50
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHercParis4_c2 10:52
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+== corte_fib/PHercParis4_c3 10:53
+RESUMO {"zarr": "/mnt/dados/wsm/fibras/P
+
+--- z50 (bench v1): Q todas -> sem corte | CT todas -> sem corte
+PHerc0139      umb sim  Q 0.917 -> 0.938 | CT 0.925 -> 0.950
+PHerc0172      umb sim  Q 0.771 -> 0.823 | CT 0.768 -> 0.819
+PHerc0490B     umb sim  Q 0.652 -> 0.688 | CT 0.545 -> 0.574
+PHerc0800      umb nao  Q 0.982 -> 0.982 | CT 0.901 -> 0.901
+PHerc0814      umb sim  Q 0.870 -> 0.886 | CT 0.782 -> 0.794
+PHerc1447      umb nao  Q 0.965 -> 0.965 | CT 0.941 -> 0.941
+PHerc1667      umb sim  Q 0.708 -> 0.796 | CT 0.738 -> 0.829
+PHercParis4    umb nao  Q 0.920 -> 0.920 | CT 0.916 -> 0.916
+
+--- cubos das fibras: Q todas -> sem corte, LEN
+PHerc0139_c0     umb sim  Q 0.913 -> 0.947  LEN 0.350
+PHerc0139_c1     umb sim  Q 0.837 -> 0.896  LEN 0.323
+PHerc0139_c2     umb sim  Q 0.896 -> 0.934  LEN 0.327
+PHerc0139_c3     umb nao  Q 0.761 -> 0.761  LEN 0.386
+PHerc1451_c0     umb sim  Q 0.776 -> 0.824  LEN 0.236
+PHerc1451_c1     umb sim  Q 0.840 -> 0.910  LEN 0.266
+PHerc1451_c2     umb sim  Q 0.811 -> 0.856  LEN 0.321
+PHerc1451_c3     umb nao  Q 0.803 -> 0.803  LEN 0.363
+PHerc0332_c0     umb sim  Q 0.835 -> 0.897  LEN 0.203
+PHerc0332_c1     umb sim  Q 0.797 -> 0.865  LEN 0.317
+PHerc0332_c2     umb sim  Q 0.816 -> 0.882  LEN 0.229
+PHerc0332_c3     umb sim  Q 0.795 -> 0.880  LEN 0.284
+PHercParis4_c0   umb sim  Q 0.883 -> 0.913  LEN 0.350
+PHercParis4_c1   umb nao  Q 0.958 -> 0.958  LEN 0.364
+PHercParis4_c2   umb nao  Q 0.955 -> 0.955  LEN 0.364
+PHercParis4_c3   umb nao  Q 0.958 -> 0.958  LEN 0.396
+12 cubos do F3 (sem 0139): Spearman(Q todas, LEN) = 0.580 | Spearman(Q sem corte, LEN) = 0.462
+16 cubos: Spearman(Q todas, LEN) = 0.432 | Spearman(Q sem corte, LEN) = 0.335
+9 cubos (sem 0139 e sem Paris4): Spearman(Q sem corte, LEN) = -0.643
+
+===== 4) analise selada, v2 + z50 sem corte (exploratorio) =====
+===== SECUNDARIO (com o cubo z50 do bench v1, ja visto): fatias ['z15', 'z30', 'z50', 'z70', 'z85'] =====
+
+rolo            z15    z30    z50    z70    z85   mediana Q | CT | integ
+PHerc0139      0.96   0.97   0.94   0.96   0.94   0.956 | 0.958 | 0.963
+PHerc0172      0.86   0.92   0.82   0.92   0.94   0.916 | 0.922 | 0.914
+PHerc0490B     0.63   0.72   0.69   0.83   0.79   0.724 | 0.716 | 0.675
+PHerc0800      0.92   0.95   0.98   0.70   0.96   0.948 | 0.868 | 0.874
+PHerc0814      0.82   0.91   0.89   0.61   0.89   0.886 | 0.797 | 0.833
+PHerc1447      0.97   0.96   0.96   0.81   0.93   0.961 | 0.897 | 0.945
+PHerc1667      0.87   0.94   0.80   0.89   0.89   0.891 | 0.927 | 0.858
+PHercParis4    0.92   0.91   0.92   0.94   0.97   0.922 | 0.916 | 0.915
+
+P1  W de Kendall (Q, 8 rolos x 5 fatias) = 0.566   previsao >= 0,60 -> FALHA
+    (descritivo) W da integridade = 0.512
+P2  Spearman(Q, CT) em 40 cubos = 0.808 (p=3e-10)   previsao >= 0,50 -> PASSA
+P3  Spearman(Q, integridade) em 40 cubos = 0.797 (p=7.5e-10)   previsao >= 0,40 -> PASSA
+P4  490B: mediana 0.724 (menor de todas: True), abaixo da mediana geral (0.916) em 5/5 cubos   -> PASSA
+
+IC 90% (bootstrap dos cubos) da mediana de Q por rolo:
+  PHerc0139    0.956  [0.938, 0.972]  n=5
+  PHerc0172    0.916  [0.823, 0.940]  n=5
+  PHerc0490B   0.724  [0.631, 0.834]  n=5
+  PHerc0800    0.948  [0.699, 0.982]  n=5
+  PHerc0814    0.886  [0.607, 0.914]  n=5
+  PHerc1447    0.961  [0.807, 0.966]  n=5
+  PHerc1667    0.891  [0.796, 0.940]  n=5
+  PHercParis4  0.922  [0.906, 0.968]  n=5
+PRONTO

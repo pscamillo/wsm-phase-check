@@ -1,0 +1,31 @@
+16 cubos medidos; 0 fora do primario por sobreposicao >= 50% com cubo do v2: []
+
+cubo               sobrep frustr%   Q_sc   CT_sc   Q_todas  umb
+PHerc0490B_z40      0.00  15.86  0.770  0.623  0.760    True
+PHerc0172_z40       0.00  10.27  0.779  0.800  0.742    True
+PHerc0490B_z60      0.00  10.12  0.809  0.700  0.790    True
+PHerc0814_z60       0.00   9.56  0.748  0.819  0.739    True
+PHerc0172_z60       0.00   8.71  0.652  0.665  0.652    False
+PHerc1667_z60       0.14   2.97  0.902  0.925  0.854    True
+PHerc0800_z60       0.00   2.85  0.770  0.797  0.770    False
+PHerc0800_z40       0.00   2.76  0.888  0.834  0.812    True
+PHerc0814_z40       0.00   2.28  0.893  0.829  0.883    True
+PHercParis4_z40     0.00   0.84  0.931  0.922  0.931    False
+PHercParis4_z60     0.00   0.62  0.960  0.958  0.960    False
+PHerc1447_z60       0.00   0.59  0.928  0.884  0.928    False
+PHerc1667_z40       0.14   0.57  0.816  0.839  0.708    True
+PHerc1447_z40       0.00   0.33  0.971  0.955  0.951    True
+PHerc0139_z40       0.00   0.19  0.926  0.933  0.890    True
+PHerc0139_z60       0.00   0.09  0.928  0.926  0.928    False
+
+===== PRIMARIO, n=16 =====
+H1 Spearman(frac_frustradas, Q sem corte)  = -0.741  previsao <= -0,60 -> PASSA
+H2 Spearman(frac_frustradas, CT sem corte) = -0.812  previsao <= -0,50 -> PASSA
+H3 490B com a maior mediana de frustradas: True -> PASSA   0139=0.1% 0172=9.5% 0490B=13.0% 0800=2.8% 0814=5.9% 1447=0.5% 1667=1.8% Paris4=0.7%
+   (descritivo) Spearman(frac_frustradas, Q todas faces) = -0.629
+
+===== SECUNDARIO (todos), n=16 =====
+H1 Spearman(frac_frustradas, Q sem corte)  = -0.741  previsao <= -0,60 -> PASSA
+H2 Spearman(frac_frustradas, CT sem corte) = -0.812  previsao <= -0,50 -> PASSA
+H3 490B com a maior mediana de frustradas: True -> PASSA   0139=0.1% 0172=9.5% 0490B=13.0% 0800=2.8% 0814=5.9% 1447=0.5% 1667=1.8% Paris4=0.7%
+   (descritivo) Spearman(frac_frustradas, Q todas faces) = -0.629

@@ -1,0 +1,18 @@
+== checagem de referencial (mediana da band nas fibras >= 0,30 por rolo)
+  PHerc0139    band mediana 0.247 -> EXCLUIDO (referencial suspeito)
+  PHerc0332    band mediana 0.322 -> INCLUIDO
+  PHerc1451    band mediana 0.325 -> INCLUIDO
+  PHercParis4  band mediana 0.620 -> INCLUIDO
+
+== descritivo por rolo (pecas de fibra)
+  PHerc0332    pecas  189  LEN medio (ponderado) 0.256  q09 medio 0.915  ct09 medio 0.911
+  PHerc1451    pecas  224  LEN medio (ponderado) 0.290  q09 medio 0.889  ct09 medio 0.884
+  PHercParis4  pecas  412  LEN medio (ponderado) 0.368  q09 medio 0.943  ct09 medio 0.934
+
+F1 Spearman(q09, LEN) em 825 pecas = 0.304 (p=3.7e-19)  previsao >= 0,30 -> PASSA
+F2 Spearman(ct09, LEN) em 825 pecas = 0.303 (p=5.2e-19)  previsao >= 0,30 -> PASSA
+F3 Spearman(termometro do cubo, LEN medio do cubo) em 12 cubos = 0.580 (p=0.048)  previsao >= 0,40 -> PASSA
+F4 LEN medio com q09<0,8: 0.340 (n=71) | q09>=0,9: 0.430 (n=618) | razao 0.79  previsao <= 0,70 -> FALHA
+   (descritivo) PHerc0332    Spearman(q09, LEN) = 0.278  n=189
+   (descritivo) PHerc1451    Spearman(q09, LEN) = 0.156  n=224
+   (descritivo) PHercParis4  Spearman(q09, LEN) = 0.415  n=412

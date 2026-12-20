@@ -1,0 +1,65 @@
+nohup: ignorando entrada
+bench/PHerc0139          frustr   0.7%  coer 0.920  coer<0,5 0.003  energia 5.25e-03  band>0,5 0.147
+bench/PHerc0172          frustr   4.3%  coer 0.840  coer<0,5 0.048  energia 1.72e-03  band>0,5 0.189
+bench/PHerc0490B         frustr  21.6%  coer 0.746  coer<0,5 0.145  energia 2.26e-03  band>0,5 0.387
+bench/PHerc0800          frustr   0.0%  coer 0.761  coer<0,5 0.118  energia 2.00e-03  band>0,5 0.244
+bench/PHerc0814          frustr   1.8%  coer 0.757  coer<0,5 0.130  energia 3.49e-03  band>0,5 0.294
+bench/PHerc1447          frustr   0.5%  coer 0.884  coer<0,5 0.030  energia 3.99e-03  band>0,5 0.229
+bench/PHerc1667          frustr   1.6%  coer 0.899  coer<0,5 0.011  energia 3.46e-03  band>0,5 0.111
+bench/PHercParis4        frustr   1.2%  coer 0.902  coer<0,5 0.010  energia 2.67e-03  band>0,5 0.279
+bench2/PHerc0139_z15     frustr   0.4%  coer 0.902  coer<0,5 0.027  energia 4.90e-03  band>0,5 0.148
+bench2/PHerc0139_z30     frustr   0.3%  coer 0.917  coer<0,5 0.003  energia 4.85e-03  band>0,5 0.127
+bench2/PHerc0139_z70     frustr   1.3%  coer 0.917  coer<0,5 0.005  energia 5.17e-03  band>0,5 0.231
+bench2/PHerc0139_z85     frustr   1.5%  coer 0.915  coer<0,5 0.005  energia 5.09e-03  band>0,5 0.193
+bench2/PHerc0172_z15     frustr   4.6%  coer 0.882  coer<0,5 0.013  energia 1.81e-03  band>0,5 0.119
+bench2/PHerc0172_z30     frustr   1.4%  coer 0.876  coer<0,5 0.014  energia 1.58e-03  band>0,5 0.116
+bench2/PHerc0172_z70     frustr   2.4%  coer 0.868  coer<0,5 0.034  energia 1.66e-03  band>0,5 0.197
+bench2/PHerc0172_z85     frustr   0.7%  coer 0.892  coer<0,5 0.016  energia 1.81e-03  band>0,5 0.214
+bench2/PHerc0490B_z15    frustr  13.0%  coer 0.765  coer<0,5 0.123  energia 3.57e-03  band>0,5 0.351
+bench2/PHerc0490B_z30    frustr  16.3%  coer 0.745  coer<0,5 0.154  energia 2.92e-03  band>0,5 0.394
+bench2/PHerc0490B_z70    frustr   6.6%  coer 0.715  coer<0,5 0.173  energia 2.26e-03  band>0,5 0.399
+bench2/PHerc0490B_z85    frustr   6.8%  coer 0.618  coer<0,5 0.336  energia 2.04e-03  band>0,5 0.368
+bench2/PHerc0800_z15     frustr   0.7%  coer 0.815  coer<0,5 0.094  energia 2.82e-03  band>0,5 0.313
+bench2/PHerc0800_z30     frustr   0.6%  coer 0.771  coer<0,5 0.126  energia 2.15e-03  band>0,5 0.272
+bench2/PHerc0800_z70     frustr  13.9%  coer 0.816  coer<0,5 0.081  energia 2.46e-03  band>0,5 0.302
+bench2/PHerc0800_z85     frustr   0.2%  coer 0.862  coer<0,5 0.037  energia 3.48e-03  band>0,5 0.205
+bench2/PHerc0814_z15     frustr   3.7%  coer 0.852  coer<0,5 0.111  energia 6.53e-03  band>0,5 0.252
+bench2/PHerc0814_z30     frustr   0.8%  coer 0.865  coer<0,5 0.026  energia 5.91e-03  band>0,5 0.251
+bench2/PHerc0814_z70     frustr  20.6%  coer 0.818  coer<0,5 0.059  energia 4.31e-03  band>0,5 0.315
+bench2/PHerc0814_z85     frustr   2.8%  coer 0.837  coer<0,5 0.045  energia 5.60e-03  band>0,5 0.278
+bench2/PHerc1447_z15     frustr   0.0%  coer 0.883  coer<0,5 0.030  energia 3.59e-03  band>0,5 0.223
+bench2/PHerc1447_z30     frustr   0.8%  coer 0.862  coer<0,5 0.051  energia 3.66e-03  band>0,5 0.254
+bench2/PHerc1447_z70     frustr   4.3%  coer 0.892  coer<0,5 0.042  energia 4.56e-03  band>0,5 0.230
+bench2/PHerc1447_z85     frustr   0.2%  coer 0.738  coer<0,5 0.183  energia 2.08e-03  band>0,5 0.307
+bench2/PHerc1667_z15     frustr   2.5%  coer 0.891  coer<0,5 0.020  energia 4.02e-03  band>0,5 0.154
+bench2/PHerc1667_z30     frustr   0.4%  coer 0.887  coer<0,5 0.015  energia 3.40e-03  band>0,5 0.107
+bench2/PHerc1667_z70     frustr   2.3%  coer 0.892  coer<0,5 0.010  energia 3.75e-03  band>0,5 0.126
+bench2/PHerc1667_z85     frustr   1.8%  coer 0.883  coer<0,5 0.010  energia 3.58e-03  band>0,5 0.126
+bench2/PHercParis4_z15   frustr   2.7%  coer 0.826  coer<0,5 0.060  energia 1.54e-03  band>0,5 0.292
+bench2/PHercParis4_z30   frustr   2.2%  coer 0.804  coer<0,5 0.091  energia 1.62e-03  band>0,5 0.298
+bench2/PHercParis4_z70   frustr   1.9%  coer 0.887  coer<0,5 0.013  energia 2.80e-03  band>0,5 0.176
+bench2/PHercParis4_z85   frustr   0.2%  coer 0.913  coer<0,5 0.003  energia 2.87e-03  band>0,5 0.159
+bench3/PHerc0139_z40     frustr   0.2%  coer 0.914  coer<0,5 0.004  energia 4.99e-03  band>0,5 0.178
+bench3/PHerc0172_z40     frustr  10.3%  coer 0.854  coer<0,5 0.026  energia 1.51e-03  band>0,5 0.126
+fibras/PHerc0139_c0      frustr   0.9%  coer 0.907  coer<0,5 0.010  energia 3.19e-03  band>0,5 0.212
+fibras/PHerc0139_c1      frustr   2.6%  coer 0.916  coer<0,5 0.007  energia 3.26e-03  band>0,5 0.165
+fibras/PHerc0139_c2      frustr   0.3%  coer 0.883  coer<0,5 0.018  energia 2.86e-03  band>0,5 0.249
+fibras/PHerc0139_c3      frustr   1.7%  coer 0.885  coer<0,5 0.011  energia 3.17e-03  band>0,5 0.218
+fibras/PHerc0332_c0      frustr   0.5%  coer 0.854  coer<0,5 0.050  energia 4.63e-03  band>0,5 0.217
+fibras/PHerc0332_c1      frustr   0.6%  coer 0.869  coer<0,5 0.006  energia 4.14e-03  band>0,5 0.172
+fibras/PHerc0332_c2      frustr   0.8%  coer 0.844  coer<0,5 0.071  energia 4.58e-03  band>0,5 0.239
+fibras/PHerc0332_c3      frustr   0.3%  coer 0.863  coer<0,5 0.013  energia 4.23e-03  band>0,5 0.187
+fibras/PHerc1451_c0      frustr   8.2%  coer 0.843  coer<0,5 0.032  energia 3.52e-03  band>0,5 0.218
+fibras/PHerc1451_c1      frustr   1.3%  coer 0.851  coer<0,5 0.023  energia 3.63e-03  band>0,5 0.230
+fibras/PHerc1451_c2      frustr   4.3%  coer 0.869  coer<0,5 0.028  energia 3.95e-03  band>0,5 0.193
+fibras/PHerc1451_c3      frustr   1.2%  coer 0.837  coer<0,5 0.026  energia 3.48e-03  band>0,5 0.265
+fibras/PHercParis4_c0    frustr   0.1%  coer 0.878  coer<0,5 0.015  energia 2.25e-03  band>0,5 0.268
+fibras/PHercParis4_c1    frustr   0.0%  coer 0.926  coer<0,5 0.003  energia 3.07e-03  band>0,5 0.252
+fibras/PHercParis4_c2    frustr   0.0%  coer 0.920  coer<0,5 0.002  energia 3.21e-03  band>0,5 0.231
+fibras/PHercParis4_c3    frustr   0.1%  coer 0.893  coer<0,5 0.008  energia 2.44e-03  band>0,5 0.257
+
+58 cubos. Spearman com frac_frustradas (EXPLORATORIO):
+  coerencia planar do CT (sem modelo)        -0.422
+  fracao coerencia < 0,5 (sem modelo)        +0.407
+  energia do gradiente do CT (sem modelo)    -0.112
+  fracao band > 0,5 (MODELO)                 +0.187
