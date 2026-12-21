@@ -16,10 +16,12 @@ they flag.
   is high, the phase surfaces stop following the sheets: **ρ = −0.74 on 16 new pre-registered crops**
   (−0.81 against a model-free CT measure). In those 16, every crop with ≥ 5% frustrated links
   aligned poorly (alignment < 0.85, 5 of 5), but the alarm caught only 5 of the 7 poor ones.
-- **What helped.** Rerunning the 4 flagged crops with `--overlap 76` instead of the default 38 raised
-  the alignment of all of them: two back to about 0.9 (0.61→0.89, 0.70→0.90), the two PHerc0490B
-  crops only partly (0.72→0.81, 0.63→0.74). Two good crops moved by +0.01. `infer_volume` is
-  deterministic, so this is not run noise. It costs about 2.3× the tiles.
+- **What helped.** Rerunning flagged crops with `--overlap 76` instead of the default 38 raised
+  the alignment of all 9 I tried, in two pre-registered rounds (4 chosen crops, then 5 new ones);
+  5 of the 9 went back above 0.85. PHerc0490B gains least (1 of its 4 crops recovered). Good crops
+  did not drop (+0.01 to +0.02). It also helped one of the two poor crops the alarm missed, so it is
+  worth trying on any crop that aligns poorly. `infer_volume` is deterministic, so this is not run
+  noise. It costs about 2.3× the tiles.
 - **Drops are local.** Scroll rank is not stable across heights (Kendall W = 0.53, below my 0.60 bar),
   though PHerc0490B sits below the overall median at every height. The useful output is a per-crop
   number and a map.
@@ -45,8 +47,8 @@ phasecheck /path/to/infer_volume_out --out check_out
 phasecheck /path/to/infer_volume_out --ct https://.../volume.zarr --ct-level 3
 ```
 
-Run `infer_volume` on one crop of the region you care about first. If it is flagged, try
-`--overlap 76` there before committing to the whole scroll. After a rerun with 76, go by the
+Run `infer_volume` on one crop of the region you care about first. If it is flagged or aligns
+poorly, try `--overlap 76` there before committing to the whole scroll. After a rerun with 76, go by the
 alignment number, not the flag: the 5% threshold was set at the default overlap.
 
 <details><summary><b>The two measures</b></summary>
@@ -83,7 +85,7 @@ H1 ρ(frustrated, Q alignment) = −0.741 (≤ −0.60 required), H2 ρ(frustrat
 without 0490B −0.714; on-sheet faces only −0.679; a trivial rival (share of sheet voxels) only −0.341;
 counting all tile pairs −0.762; ≥ 5% rule 5/5 (4/4 without the one crop seen before sealing).
 
-**Overlap 76 (pre-registered).** 4 crops with the most frustrated links and 2 controls. The last
+**Overlap 76, first round (pre-registered).** 4 crops with the most frustrated links and 2 controls. The last
 column counts frustrated links over all tile pairs: the share falls, but the count goes up, because
 with overlap 76 there are 2.3× as many pairs.
 
@@ -103,11 +105,36 @@ default overlap the red runs along straight lines that look like tile borders; w
 are gone. This is a visual reading of one slice, not a measurement. The 20.6% in the panel title is
 the headline measure (links used); the table above counts all pairs.
 
-Cost: about 2.3× the tiles. On 0490B the recovery is partial. The 5% threshold was set at the
+Cost: about 2.3× the tiles. The 5% threshold was set at the
 default `--overlap 38` and I did not recalibrate it; 0814 z70 at overlap 76 is still flagged (9.6%)
 while aligning at 0.885. The `--sheet-graph-phase` arm could
 not be tested: in this villa version it stops at `infer_volume.py` line 2448
 (`q_path` is a `str`, `.exists()` fails).
+
+**Overlap 76, second round (pre-registered, new crops).** Crops picked by a fixed rule from the 16
+new ones: all 5 flagged, the 2 poor ones the alarm missed, and the 2 best as controls. Frustrated
+links are counted over the links used, as in the headline.
+
+| crop | group | alignment, overlap 38 | overlap 76 | frustrated links |
+|---|---|---|---|---|
+| PHerc0172 z40 | flagged | 0.779 | 0.912 | 10.3% → 3.0% |
+| PHerc0172 z60 | flagged | 0.652 | 0.807 | 8.7% → 2.5% |
+| PHerc0490B z40 | flagged | 0.770 | 0.816 | 15.9% → 15.3% |
+| PHerc0490B z60 | flagged | 0.809 | 0.909 | 10.1% → 3.9% |
+| PHerc0814 z60 | flagged | 0.748 | 0.854 | 9.6% → 5.5% |
+| PHerc0800 z60 | missed | 0.770 | 0.779 | 2.8% → 3.2% |
+| PHerc1667 z40 | missed | 0.816 | 0.932 | 0.6% → 0.5% |
+| PHerc1447 z40 | control | 0.971 | 0.987 | 0.3% → 0.1% |
+| PHercParis4 z60 | control | 0.960 | 0.978 | 0.6% → 0.6% |
+
+S1 (≥ +0.03 in at least 4 of 5 flagged): 5 of 5, passes. S2 (no control drops more than 0.02):
+passes. S3 (the missed crops gain less than the flagged ones, by median): +0.063 against +0.106,
+passes on paper, but one missed crop (1667 z40) gained +0.12, as much as the flagged ones. I read
+this as: `--overlap 76` is a general improvement, not specific to what the alarm flags.
+
+Exploratory, on all 15 crops run at overlap 76: the 5% flag no longer means poor (6 crops at or
+above 5%, only 3 of them poor), so after a rerun go by the alignment number. The gain grows with the
+frustrated share at overlap 38 (Spearman 0.60, 15 crops).
 
 </details>
 
@@ -136,7 +163,7 @@ the about 6 Sean gives as the model's range, so this is supportive at most.
 <details><summary><b>What this does not show</b></summary>
 
 - Crops are 1024³ near the scroll centre, chosen by a fixed rule; no whole-scroll validation.
-- `--overlap 76` was tested on 6 crops; I did not rerun a whole scroll with it.
+- `--overlap 76` was tested on 15 crops from all 8 scrolls; I did not rerun a whole scroll with it.
 - Alignment with sheet orientation is not ink: a surface can follow a sheet and still be the wrong
   winding. An ink test on PHerc0139 was inconclusive at 9.4 µm (no letters with the manual mesh either).
 - All of this is about the stitched phase of `infer_volume`, not the per-tile model output.
@@ -155,7 +182,8 @@ paths at the top of each file.
 | bench v2, 40 crops | `PREREG_WSM_BENCH_V2.md` | `bench_v2.py`, `mc_teste2.py`, `analisa_v2.py` | `analise_v2.txt` |
 | branch-cut faces excluded | exploratory | `mc_teste3.py`, `roda_corte_qct.sh` | `corte_qct.log` |
 | frustrated links, 16 new crops | `PREREG_WSM_FRUSTRADAS.md` | `bench_v3.py`, `analisa_v3.py` | `analise_v3.txt` |
-| overlap 76 | `PREREG_WSM_REMEDIO.md` | `remedio.py`, `analisa_remedio.py` | `analise_remedio.txt` |
+| overlap 76, first round | `PREREG_WSM_REMEDIO.md` | `remedio.py`, `analisa_remedio.py` | `analise_remedio.txt` |
+| overlap 76, new crops | `PREREG_WSM_REMEDIO2.md` | `remedio2.py`, `analisa_remedio2.py` | `analise_remedio2.txt` |
 | added checks, noise floor | `ERRATA_1_FRUSTRADAS_REMEDIO.md` | `remedio_piso.py`, `analisa_errata.py` | `analise_errata.txt` |
 | hand-traced fibres | `PREREG_WSM_FIBRAS.md` + 2 errata in `SELO.txt` | `fibras.py`, `analisa_fibras.py` | `analise_fibras.txt` |
 

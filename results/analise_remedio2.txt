@@ -1,0 +1,36 @@
+cubo               grupo     frustradas (38 -> 76)            Q_sc (38 -> 76)     dQ      dCT
+PHerc0172_z40      alarme    289/2813  10.3% -> 203/6844   3.0%   0.779 -> 0.912   +0.132  +0.120
+PHerc0172_z60      alarme    261/2997   8.7% -> 182/7266   2.5%   0.652 -> 0.807   +0.155  +0.154
+PHerc0490B_z40     alarme    427/2692  15.9% -> 977/6398  15.3%   0.770 -> 0.816   +0.046  +0.042
+PHerc0490B_z60     alarme    285/2815  10.1% -> 266/6874   3.9%   0.809 -> 0.909   +0.100  +0.084
+PHerc0814_z60      alarme    252/2636   9.6% -> 372/6806   5.5%   0.748 -> 0.854   +0.106  +0.035
+PHerc0800_z60      perdido   87/3057   2.8% -> 223/6938   3.2%   0.770 -> 0.779   +0.010  +0.040
+PHerc1667_z40      perdido   17/2975   0.6% -> 32/6951   0.5%   0.816 -> 0.932   +0.116  +0.119
+PHerc1447_z40      controle  10/3051   0.3% -> 5/7111   0.1%   0.971 -> 0.987   +0.017  +0.014
+PHercParis4_z60    controle  20/3238   0.6% -> 43/7405   0.6%   0.960 -> 0.978   +0.018  +0.020
+
+S1 Q sem corte sobe >= 0,03 em 5/5 do alarme (previsao >= 4 de 5) -> PASSA
+S2 nenhum controle cai mais de 0,02 -> PASSA
+S3 mediana dQ perdidos +0.063 < alarme +0.106 -> PASSA
+
+== exploratorio (sem criterio)
+cubos em overlap 76: 15
+  PHerc0490B_z40     frustr 76  15.3%  Q76 0.816  ruim
+  PHerc0490B_z30     frustr 76  11.3%  Q76 0.812  ruim
+  PHerc0814_z70      frustr 76   9.6%  Q76 0.885  bom
+  PHerc0490B_z15     frustr 76   8.1%  Q76 0.743  ruim
+  PHerc0800_z70      frustr 76   6.4%  Q76 0.900  bom
+  PHerc0814_z60      frustr 76   5.5%  Q76 0.854  bom
+  PHerc0490B_z60     frustr 76   3.9%  Q76 0.909  bom
+  PHerc0800_z60      frustr 76   3.2%  Q76 0.779  ruim
+  PHerc0172_z40      frustr 76   3.0%  Q76 0.912  bom
+  PHerc0172_z60      frustr 76   2.5%  Q76 0.807  ruim
+  PHercParis4_z60    frustr 76   0.6%  Q76 0.978  bom
+  PHerc1667_z40      frustr 76   0.5%  Q76 0.932  bom
+  PHerc0139_z30      frustr 76   0.3%  Q76 0.981  bom
+  PHerc1447_z40      frustr 76   0.1%  Q76 0.987  bom
+  PHerc1447_z15      frustr 76   0.0%  Q76 0.979  bom
+menor fracao (overlap 76) a partir da qual todos tem Q < 0,85: 11.3%
+cubos com frustr76 >= 5%: 6, desses ruins: 3
+Spearman(frustradas no 38, ganho de Q) em 15 cubos = 0.604 (p=0.017)
+PRONTO

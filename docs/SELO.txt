@@ -54,3 +54,22 @@ ec14de6146062321df5db3efb82f2c22e8667278f639ecde23372c7899c76949  bench_v2.py
 bfd58188b68e025d18ae213c59658dd257362e15f0206f284bbb6a98925161ba  ERRATA_1_FRUSTRADAS_REMEDIO.md
 dab44e650fffcca867dcc5388bf5aef178d915c3c6f9d6d7955f714b08c2344a  analisa_errata.py
 96629fc9552239912c455bfe6d4b0adfd7953cdab36eb3ff0e2684cacac76441  remedio_piso.py
+
+== 21/12/2026 09:16:21 PREREG_WSM_REMEDIO2 (antes de rodar)
+edc33b054a8d464275c82519f8ba032d9ab86bfb21bfc58284e2954f5c14a22f  PREREG_WSM_REMEDIO2.md
+d650f98996dc01afd83cae9cbfd03314431abd1219167569f70e182c6f5c059d  remedio2.py
+e39b731bdab29344963bb0d05abba4d84899a1f369a32989c48c28218243f961  analisa_remedio2.py
+-- plano do REMEDIO2 anexado 21/12/2026 09:18:14 (antes de rodar; hashes conferidos abaixo)
+edc33b054a8d464275c82519f8ba032d9ab86bfb21bfc58284e2954f5c14a22f  PREREG_WSM_REMEDIO2.md
+d650f98996dc01afd83cae9cbfd03314431abd1219167569f70e182c6f5c059d  remedio2.py
+e39b731bdab29344963bb0d05abba4d84899a1f369a32989c48c28218243f961  analisa_remedio2.py
+selecao (grupo, cubo, frustradas% e Q sem corte no overlap 38):
+  alarme    PHerc0172_z40       10.27%  Q 0.7791
+  alarme    PHerc0172_z60        8.71%  Q 0.6517
+  alarme    PHerc0490B_z40      15.86%  Q 0.7705
+  alarme    PHerc0490B_z60      10.12%  Q 0.8093
+  alarme    PHerc0814_z60        9.56%  Q 0.7477
+  perdido   PHerc0800_z60        2.85%  Q 0.7696
+  perdido   PHerc1667_z40        0.57%  Q 0.8162
+  controle  PHerc1447_z40        0.33%  Q 0.9706
+  controle  PHercParis4_z60      0.62%  Q 0.9600
