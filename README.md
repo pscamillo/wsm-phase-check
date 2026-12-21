@@ -195,10 +195,10 @@ WSM runs: `infer_volume --volume-scale S --bbox ... --no-tifxyz --phase-dtype fl
 ## Credits
 
 - **Sean**: Winding Surface Model v3 and `infer_volume`, including the stage-2 statistics this relies on.
-- **KLAVIS**: the input normalisation fix in `infer_volume`.
 - **LimeGS**: the method of extracting surfaces from the phase with marching cubes
   (`extract_surface` in [LimeGS/winding-field-cli](https://github.com/LimeGS/winding-field-cli), MIT),
   which the alignment check is built on.
+- **KLAVIS**: the input normalisation fix in `infer_volume`.
 - **Abd Elilah** and the fibre annotators: the hand-traced fibre store and the LEN measure.
 - Claude (Anthropic) was used as a tool for analysis code, drafting and review. I ran everything
   myself: all crops on my own machine, and the one whole-scroll PHerc0490B run on rented GPUs. Every
